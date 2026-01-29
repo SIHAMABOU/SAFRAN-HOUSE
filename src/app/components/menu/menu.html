@@ -1,0 +1,35 @@
+<section class="max-w-7xl mx-auto p-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+  <div *ngFor="let dish of dishes" class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+    <!-- <img src="{{dish.image || 'https://via.placeholder.com/400x250'}}" alt="{{dish.name}}" class="w-full h-48 object-cover" /> -->
+    
+    <div class="p-4 flex flex-col flex-grow">
+      <h3 class="font-pacifico text-2xl text-saffron mb-2">{{ dish.name }}</h3>
+       <img
+      [src]="dish.image || '/images/tajine.jpg'"
+      [alt]="dish.name"
+      class="w-full h-64 object-cover hover:scale-105 transition duration-500"
+    />
+      <p class="text-gray-700 flex-grow">{{ dish.description }}</p>
+      <div class="mt-4 flex justify-between items-center">
+        <span class="font-semibold text-softBlack text-lg">{{ dish.price }} MAD</span>
+        <button
+          (click)="addToCart(dish)"
+          class="bg-mint hover:bg-saffron text-white px-4 py-2 rounded-md transition"
+        >
+          Ajouter au panier
+        </button>
+      </div>
+      <a [routerLink]="['/dish', dish.id]" class="mt-3 text-sm text-mint hover:underline self-start">Voir détails</a>
+    </div>
+  </div>
+</section>
+<!-- Toast -->
+<div
+  *ngIf="showToast"
+  class="fixed bottom-6 right-6 bg-mint text-white px-6 py-4 rounded-xl shadow-xl flex items-center gap-3 animate-slide-in z-50"
+>
+  <span class="text-2xl">✅</span>
+  <p class="font-semibold">
+    {{ toastMessage }}
+  </p>
+</div>

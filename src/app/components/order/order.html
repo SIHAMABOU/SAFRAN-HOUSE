@@ -1,0 +1,46 @@
+<section class="max-w-md mx-auto p-6 bg-offWhite rounded-lg shadow-md mt-10">
+  <h2 class="text-3xl font-bold mb-6 text-softBlack">Validation de la commande</h2>
+
+  <form (ngSubmit)="placeOrder()" #orderForm="ngForm" class="space-y-6">
+
+    <div>
+      <label for="name" class="block text-softBlack font-semibold mb-1">Nom complet</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="customerName"
+        required
+        class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-saffron"
+      />
+    </div>
+
+    <div>
+      <label for="address" class="block text-softBlack font-semibold mb-1">Adresse de livraison</label>
+      <textarea
+        id="address"
+        name="address"
+        [(ngModel)]="customerAddress"
+        required
+        rows="3"
+        class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-saffron"
+      ></textarea>
+    </div>
+
+    <div class="text-lg font-semibold text-softBlack">
+      Total à payer : {{ getTotal() }} MAD
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="orderForm.invalid"
+      class="w-full bg-saffron hover:bg-mint text-white font-bold py-3 rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+      Confirmer la commande
+    </button>
+  </form>
+
+  <p *ngIf="orderPlaced" class="mt-6 text-green-600 font-semibold text-center">
+    Merci pour votre commande ! Elle a bien été prise en compte.
+  </p>
+</section>
